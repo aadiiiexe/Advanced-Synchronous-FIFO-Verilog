@@ -1,0 +1,35 @@
+Xilinx ISim P.20131013
+Simulation: Advanced Synchronous FIFO
+Testbench configuration: DATA_WIDTH=8, DEPTH=4, ADDR_WIDTH=2, COUNT_WIDTH=3
+Almost-full threshold=3; almost-empty threshold=1
+
+Observed console results:
+
+PASS: Reset initializes FIFO as empty
+PASS: Underflow detected on empty FIFO
+PASS: Underflow pulse clears
+PASS: Almost full detected
+PASS: FIFO becomes full
+PASS: Overflow detected and write rejected
+PASS: Full FIFO read and replace
+PASS: FIFO read data matches expected data
+PASS: FIFO read data matches expected data
+PASS: FIFO read data matches expected data
+PASS: FIFO read data matches expected data
+PASS: FIFO becomes empty
+PASS: Empty FIFO accepts write but rejects read
+PASS: FIFO read data matches expected data
+PASS: FIFO returns to empty
+PASS: Normal simultaneous read and write
+PASS: FIFO read data matches expected data
+PASS: FIFO read data matches expected data
+
+--------------------------------
+FIFO TESTING COMPLETED
+PASSED = 18
+FAILED = 0
+--------------------------------
+
+Simulation stopped at 386 ns.
+
+Note: These are the results supplied from the user's ISim run. They represent 18 directed checks, not exhaustive verification of all possible parameter values or transaction sequences.
