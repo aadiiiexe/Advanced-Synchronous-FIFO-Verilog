@@ -1,0 +1,159 @@
+Release 14.7 - XST P.20131013 (lin64)
+Copyright (c) 1995-2013 Xilinx, Inc. All rights reserved.
+
+Design: sync_fifo
+Top module: sync_fifo
+Target device: xc6slx9-2-tqg144
+Synthesis tool: Xilinx ISE 14.7 XST
+Optimization goal: Speed
+
+Elaborated parameter values:
+    DATA_WIDTH         = 8
+    DEPTH              = 16
+    ALMOST_FULL_LEVEL  = 14
+    ALMOST_EMPTY_LEVEL = 2
+    ADDR_WIDTH         = 4
+    COUNT_WIDTH        = 5
+
+HDL SYNTHESIS
+------------
+Found 16x8-bit dual-port RAM for signal <memory>.
+Found 4-bit register for signal <write_ptr>.
+Found 8-bit register for signal <data_out>.
+Found 5-bit register for signal <data_count>.
+Found 1-bit register for signal <overflow>.
+Found 1-bit register for signal <underflow>.
+Found 1-bit register for signal <data_valid>.
+Found 4-bit register for signal <read_ptr>.
+
+Macro statistics:
+    RAMs: 1
+        16x8-bit dual-port RAM: 1
+    Adders/Subtractors: 4
+        4-bit adder: 2
+        5-bit adder: 1
+        5-bit subtractor: 1
+    Registers: 7 groups
+        1-bit registers: 3
+        4-bit registers: 2
+        5-bit register: 1
+        8-bit register: 1
+    Comparators: 2
+    Multiplexers: 1
+
+ADVANCED HDL SYNTHESIS
+----------------------
+XST inferred one 16x8-bit dual-port distributed RAM.
+The report states that the small RAM was implemented on LUTs to maximize performance and save block RAM resources.
+
+Distributed RAM ports:
+    Port A:
+        Aspect ratio: 16-word x 8-bit
+        Clock: clk, rising edge
+        Write enable: internal node, active high
+        Address: write_ptr
+        Data input: data_in
+    Port B:
+        Aspect ratio: 16-word x 8-bit
+        Address: read_ptr
+        Data output: internal node
+
+FINAL REGISTER REPORT
+---------------------
+24 flip-flops.
+
+PRIMITIVE AND BLACK BOX USAGE
+-----------------------------
+BELS: 36
+    GND: 1
+    LUT2: 2
+    LUT3: 3
+    LUT4: 8
+    LUT5: 7
+    LUT6: 13
+    MUXF7: 2
+Flip-flops/latches: 24
+    FD: 10
+    FDR: 6
+    FDRE: 8
+RAM primitives:
+    RAM16X1D: 2
+    RAM32M: 1
+Clock buffers:
+    BUFGP: 1
+I/O buffers:
+    IBUF: 11
+    OBUF: 20
+
+DEVICE UTILIZATION SUMMARY
+--------------------------
+Selected device: 6slx9tqg144-2
+
+Slice logic utilization:
+    Slice registers: 24 out of 11,440 (0%)
+    Slice LUTs: 41 out of 5,720 (0%)
+        LUTs used as logic: 33
+        LUTs used as memory: 8
+            Used as RAM: 8
+
+I/O utilization:
+    Number of IOs: 32
+    Bonded IOBs: 32 out of 102 (31%)
+
+Specific feature utilization:
+    BUFG/BUFGCTRL: 1 out of 16 (6%)
+
+TIMING REPORT — SYNTHESIS ESTIMATE
+----------------------------------
+XST notes that these timing numbers are synthesis estimates. Accurate timing information requires the TRACE report generated after place-and-route.
+
+Speed grade: -2
+Minimum period: 4.939 ns
+Estimated maximum frequency: 202.470 MHz
+Minimum input arrival time before clock: 5.669 ns
+Maximum output required time after clock: 6.136 ns
+Maximum combinational path delay: No path found
+
+Clock:
+    Signal: clk
+    Buffer: BUFGP
+    Load: 27
+
+Critical reported period path:
+    Clock period: 4.939 ns
+    Logic levels: 2
+    Source: data_count_4 (FF)
+    Destination: Mram_memory1 (RAM)
+    Path: data_count_4 -> read_accept logic -> RAM write enable
+    Total delay: 4.939 ns
+        Logic delay: 1.402 ns (28.4%)
+        Routing delay: 3.537 ns (71.6%)
+
+Input path:
+    Source: rd_en (PAD)
+    Destination: Mram_memory1 (RAM)
+    Offset: 5.669 ns
+    Logic levels: 3
+    Total delay: 5.669 ns
+
+Output path:
+    Source: data_count_4 (FF)
+    Destination: full (PAD)
+    Offset: 6.136 ns
+    Logic levels: 2
+    Total delay: 6.136 ns
+
+Cross-clock-domain report:
+    Clock to setup for clk: 4.939 ns
+
+SYNTHESIS COMPLETION
+--------------------
+Total real time to XST completion: 3.00 seconds
+Total CPU time: 3.22 seconds
+
+Number of errors: 0
+Number of warnings: 0
+Number of infos: 1
+
+IMPORTANT:
+The 4.939 ns / 202.470 MHz figures are XST synthesis estimates only. They are not post-place-and-route timing results and do not establish timing closure. No post-route TRACE report was provided.
