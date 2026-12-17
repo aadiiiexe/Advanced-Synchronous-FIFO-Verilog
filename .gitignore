@@ -1,0 +1,25 @@
+# Xilinx ISE generated files
+xst/
+isim/
+_ngo/
+_xmsgs/
+*.ngc
+*.ngr
+*.ncd
+*.pcf
+*.bit
+*.bgn
+*.bld
+*.cmd_log
+*.srp
+*.xrpt
+*.log
+*.wdb
+*.vcd
+*.bak
+*.tmp
+
+# Editor / operating system files
+*.swp
+.DS_Store
+Thumbs.db
