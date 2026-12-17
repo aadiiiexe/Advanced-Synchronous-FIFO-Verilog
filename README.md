@@ -86,7 +86,7 @@ The self-checking testbench uses a smaller configuration to exercise boundary co
 
 The directed checks cover reset, underflow and pulse clearing, writes, almost-full and full indication, overflow rejection, full simultaneous read/write replacement, FIFO ordering, empty simultaneous read/write, return to empty, and normal simultaneous read/write.
 
-See [the recorded simulation output](simulation/test_results.txt) and [the waveform screenshot](simulation/fifo_waveform.jpg).
+See [the recorded simulation output](simulation/test_results.txt) and [the waveform screenshot](simulation/fifo_waveform.webp).
 
 ## Synthesis
 
@@ -105,7 +105,7 @@ XST inferred the RTL memory array as a 16-word × 8-bit dual-port RAM and select
 
 The XST report also lists a **synthesis timing estimate** of 4.939 ns (202.470 MHz). This is not a post-place-and-route timing result and must not be treated as timing closure. No post-route timing result is included in this repository.
 
-The full report is in [synthesis/synthesis_report.txt](synthesis/synthesis_report.txt).
+An extracted XST synthesis summary is in [synthesis/synthesis_report.txt](synthesis/synthesis_report.txt).
 
 ## Repository layout
 
@@ -113,7 +113,7 @@ The full report is in [synthesis/synthesis_report.txt](synthesis/synthesis_repor
 rtl/          Synthesizable FIFO RTL
 testbench/    Self-checking Verilog testbench
 simulation/   ISim output and waveform evidence
-synthesis/    Xilinx XST synthesis report
+synthesis/    Xilinx XST synthesis summary
 ```
 
 ## Tools
